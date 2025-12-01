@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitcoin Trade Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-glow"></div>
+    <div class="container">
+        <header>
+            <h1>BTC Trade Panel</h1>
+            <div class="live-price-container">
+                <span class="label">Current Price (USD)</span>
+                <div id="btc-price" class="price-display">Initializing...</div>
+                <span id="last-updated" class="timestamp"></span>
+            </div>
+        </header>
+
+        <main class="panel">
+            <div class="input-group">
+                <label for="investment">Investment Amount (USD)</label>
+                <div class="input-wrapper">
+                    <span class="currency-symbol">$</span>
+                    <input type="number" id="investment" placeholder="Enter amount" min="0">
+                </div>
+            </div>
+
+            <div class="leverage-info">
+                <div class="info-item">
+                    <span class="label">Leverage</span>
+                    <span class="value highlight">1:500</span>
+                </div>
+            </div>
+
+            <!-- Risk Management Section -->
+            <div class="risk-section">
+                <div class="toggle-container">
+                    <span class="label">Direction</span>
+                    <div class="toggle-wrapper">
+                        <input type="radio" name="direction" id="long" value="long" checked>
+                        <label for="long" class="toggle-btn long-btn">Long</label>
+
+                        <input type="radio" name="direction" id="short" value="short">
+                        <label for="short" class="toggle-btn short-btn">Short</label>
+                    </div>
+                </div>
+
+                <div class="risk-inputs">
+                    <div class="input-group small-group">
+                        <label for="sl-percent">Stop Loss (ROI %)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="sl-percent" value="10" step="5" min="0">
+                            <span class="suffix">%</span>
+                        </div>
+                    </div>
+                    <div class="input-group small-group">
+                        <label for="tp-percent">Take Profit (ROI %)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="tp-percent" value="50" step="5" min="0">
+                            <span class="suffix">%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results">
+                <div class="result-card">
+                    <span class="label">Total Trade Value</span>
+                    <div class="value-display">
+                        <span class="currency-symbol">$</span>
+                        <span id="trade-value">0</span>
+                    </div>
+                </div>
+                <div class="result-card">
+                    <span class="label">Suggested Lot Size</span>
+                    <div class="value-display">
+                        <span id="lot-size">0.0000</span>
+                        <span class="unit">BTC</span>
+                    </div>
+                </div>
+
+                <!-- SL/TP Results -->
+                <div class="risk-results">
+                    <div class="risk-card sl-card">
+                        <span class="label">Stop Loss Price</span>
+                        <div class="value-display small-value">
+                            <span class="currency-symbol">$</span>
+                            <span id="sl-price">0</span>
+                        </div>
+                        <div class="pnl negative" id="sl-pnl">-$0</div>
+                    </div>
+                    <div class="risk-card tp-card">
+                        <span class="label">Take Profit Price</span>
+                        <div class="value-display small-value">
+                            <span class="currency-symbol">$</span>
+                            <span id="tp-price">0</span>
+                        </div>
+                        <div class="pnl positive" id="tp-pnl">+$0</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
